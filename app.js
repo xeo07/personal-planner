@@ -38,12 +38,24 @@ render();
 
 function waveBackground(green,yellow){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ const el=(tag,attrs,parent=svg)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);parent.append(node);return node};
  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('day-waves');
+ const uid='wave-'+crypto.randomUUID(),defs=el('defs',{}),filter=el('filter',{id:uid,x:'-20%',y:'-20%',width:'140%',height:'140%',colorInterpolationFilters:'sRGB'},defs);
+ el('feGaussianBlur',{stdDeviation:'1.6'},filter);
+ const group=el('g',{filter:'url(#'+uid+')'});
  const colors=['#287b58','#9b792e','#963b50'];
- const band=(height,color,amplitude)=>{if(height<=0)return;const p=document.createElementNS(ns,'path');const a=height>=100?0:amplitude;p.setAttribute('d','M0 0 H100 V'+height+' C82 '+(height-a)+' 67 '+(height-a)+' 50 '+height+' C33 '+(height+a)+' 18 '+(height+a)+' 0 '+height+' Z');p.setAttribute('fill',color);svg.append(p)};
+ el('rect',{x:-10,y:-10,width:120,height:120,fill:colors[2]},group);
+ const band=(h,color,a,variant)=>{
+ if(h<=0)return;
+ if(h>=100){el('rect',{x:-10,y:-10,width:120,height:120,fill:color},group);return}
+ const y=(n)=>h+n*a;
+ const d=variant===0?
+ 'M-10 -10 H110 V'+y(.2)+' C94 '+y(.2)+' 88 '+y(-.9)+' 74 '+y(-.5)+' S51 '+y(.8)+' 38 '+y(.35)+' S18 '+y(-.7)+' -10 '+y(.1)+' Z':
+ 'M-10 -10 H110 V'+y(-.2)+' C92 '+y(-.7)+' 81 '+y(.65)+' 66 '+y(.55)+' S47 '+y(-.8)+' 32 '+y(-.35)+' S8 '+y(.85)+' -10 '+y(-.1)+' Z';
+ el('path',{d,fill:color},group);
+ };
  const gap=yellow-green;
- band(100,colors[2],0);
- if(gap>0)band(yellow,colors[1],Math.min(16,gap/2,(100-yellow)/2,yellow/2));
- if(green>0)band(green,colors[0],Math.min(16,green/2,(100-green)/2,gap>0?gap/4:4));
+ if(gap>0)band(yellow,colors[1],Math.min(5,gap/3,(100-yellow)/2,yellow/2),0);
+ if(green>0)band(green,colors[0],Math.min(5,green/2,(100-green)/2,gap>0?gap/3:5),1);
  return svg;
 }
