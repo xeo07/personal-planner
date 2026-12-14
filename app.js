@@ -29,9 +29,21 @@ function renderMonth(){
  const title=document.createElement('h2');title.textContent=new Intl.DateTimeFormat('ru',{month:'long',year:'numeric'}).format(first);head.append(prev,title,next);panel.append(head);
  const summary=document.createElement('div');summary.className='month-summary';for(const [label,n,cl] of [['Всего',monthTasks.length,''],['Готово',completed,'green'],['Не готово',monthTasks.length-completed,'red']]){const box=document.createElement('div');const a=document.createElement('small');a.textContent=label;const b=document.createElement('strong');b.className=cl;b.textContent=n;box.append(a,b);summary.append(box)}panel.append(summary);
  const grid=document.createElement('div');grid.className='month-grid';for(const d of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс']){const el=document.createElement('small');el.textContent=d;grid.append(el)}for(let i=0;i<(first.getDay()+6)%7;i++)grid.append(document.createElement('span'));
- for(let n=1;n<=days;n++){const key=keyFor(n),tasks=monthTasks.filter(t=>t.date===key),done=tasks.filter(t=>t.done).length;const b=button('',()=>{selected=key;render()});b.className='month-day'+(key===selected?' selected':'')+(key===today()?' current':'');b.setAttribute('aria-label',key+', выполнено '+done+' из '+tasks.length);const number=document.createElement('span');number.textContent=n;const badge=document.createElement('span');badge.className='day-badge';if(tasks.length){const partial=tasks.filter(t=>!t.done&&(t.status==='В работе'||t.status==='in_progress')).length;const green=done/tasks.length*100,yellow=(done+partial)/tasks.length*100;b.classList.add('has-tasks');b.style.setProperty('--done',green+'%');b.style.setProperty('--partial',yellow+'%');badge.textContent=done+'/'+tasks.length;badge.classList.add('filled');b.setAttribute('aria-label',key+', готово '+done+', в работе '+partial+', не начато '+(tasks.length-done-partial))}b.append(number,badge);grid.append(b)}panel.append(grid);
+ for(let n=1;n<=days;n++){const key=keyFor(n),tasks=monthTasks.filter(t=>t.date===key),done=tasks.filter(t=>t.done).length;const b=button('',()=>{selected=key;render()});b.className='month-day'+(key===selected?' selected':'')+(key===today()?' current':'');b.setAttribute('aria-label',key+', выполнено '+done+' из '+tasks.length);const number=document.createElement('span');number.textContent=n;const badge=document.createElement('span');badge.className='day-badge';if(tasks.length){const partial=tasks.filter(t=>!t.done&&(t.status==='В работе'||t.status==='in_progress')).length;const green=done/tasks.length*100,yellow=(done+partial)/tasks.length*100;b.classList.add('has-tasks');b.style.setProperty('--done',green+'%');b.style.setProperty('--partial',yellow+'%');b.prepend(waveBackground(green,yellow));badge.textContent=done+'/'+tasks.length;badge.classList.add('filled');b.setAttribute('aria-label',key+', готово '+done+', в работе '+partial+', не начато '+(tasks.length-done-partial))}b.append(number,badge);grid.append(b)}panel.append(grid);
  const legend=document.createElement('div');legend.className='legend';for(const [label,cl] of [['Готово','green'],['В работе','yellow'],['Не начато','red']]){const s=document.createElement('span');s.className=cl;s.textContent='● '+label;legend.append(s)}panel.append(legend);
  const detail=state.tasks.filter(t=>t.date===selected),finished=detail.filter(t=>t.done).length;$('#list-title').textContent=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long'}).format(new Date(selected+'T12:00:00'))+' · '+finished+'/'+detail.length;
  $('#subtitle').textContent='История и расписание по месяцам.';
 }
 render();
+
+function waveBackground(green,yellow){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('day-waves');
+ const colors=['#287b58','#9b792e','#963b50'];
+ const band=(height,color,amplitude)=>{if(height<=0)return;const p=document.createElementNS(ns,'path');const a=height>=100?0:amplitude;p.setAttribute('d','M0 0 H100 V'+height+' C75 '+(height-a*2)+' 75 '+(height-a*2)+' 50 '+height+' S25 '+(height+a*2)+' 0 '+height+' Z');p.setAttribute('fill',color);svg.append(p)};
+ const gap=yellow-green;
+ band(100,colors[2],0);
+ if(gap>0)band(yellow,colors[1],Math.min(4,gap/4,(100-yellow)/2,yellow/2));
+ if(green>0)band(green,colors[0],Math.min(4,green/2,(100-green)/2,gap>0?gap/4:4));
+ return svg;
+}
