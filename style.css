@@ -12,3 +12,6 @@
 .month-day.has-tasks>span{position:relative;z-index:1}
 .month-day.has-tasks>span:not(.day-badge){font-size:16px;font-weight:800;color:#fff;text-shadow:0 1px 3px #0009}
 .month-day.current.has-tasks>span:not(.day-badge){text-decoration:underline;text-underline-offset:3px}
+
+/* Explicit paint order: SVG above tile background, labels above SVG. */
+.month-day.has-tasks{background:none!important}.month-day.has-tasks .day-waves{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;max-width:none;pointer-events:none}.month-day.has-tasks::after{z-index:1}.month-day.has-tasks>span{z-index:2;position:relative}

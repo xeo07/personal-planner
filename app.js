@@ -40,10 +40,10 @@ function waveBackground(green,yellow){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('day-waves');
  const colors=['#287b58','#9b792e','#963b50'];
- const band=(height,color,amplitude)=>{if(height<=0)return;const p=document.createElementNS(ns,'path');const a=height>=100?0:amplitude;p.setAttribute('d','M0 0 H100 V'+height+' C75 '+(height-a*2)+' 75 '+(height-a*2)+' 50 '+height+' S25 '+(height+a*2)+' 0 '+height+' Z');p.setAttribute('fill',color);svg.append(p)};
+ const band=(height,color,amplitude)=>{if(height<=0)return;const p=document.createElementNS(ns,'path');const a=height>=100?0:amplitude;p.setAttribute('d','M0 0 H100 V'+height+' C82 '+(height-a)+' 67 '+(height-a)+' 50 '+height+' C33 '+(height+a)+' 18 '+(height+a)+' 0 '+height+' Z');p.setAttribute('fill',color);svg.append(p)};
  const gap=yellow-green;
  band(100,colors[2],0);
- if(gap>0)band(yellow,colors[1],Math.min(4,gap/4,(100-yellow)/2,yellow/2));
- if(green>0)band(green,colors[0],Math.min(4,green/2,(100-green)/2,gap>0?gap/4:4));
+ if(gap>0)band(yellow,colors[1],Math.min(16,gap/2,(100-yellow)/2,yellow/2));
+ if(green>0)band(green,colors[0],Math.min(16,green/2,(100-green)/2,gap>0?gap/4:4));
  return svg;
 }
