@@ -1,1 +1,18 @@
-{"name":"Personal Planner","short_name":"Planner","start_url":"./","scope":"./","display":"standalone","background_color":"#060606","theme_color":"#060606","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "LOST DAYS",
+  "short_name": "LOST DAYS",
+  "description": "Личный планер",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060606",
+  "theme_color": "#060606",
+  "icons": [
+    {
+      "src": "./lost-days-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
