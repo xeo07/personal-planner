@@ -1,2 +1,2 @@
-# personal-planner
-Personal life and task management
+# Personal Planner
+Личный мобильный планер без сервера. HTML, CSS, JavaScript. GitHub Pages: ветка main, корень. Данные хранятся в localStorage; экспортируйте JSON для резервного копирования. Для запуска локально используйте HTTP-сервер. PWA поддерживает офлайн после первого успешного открытия и кеширования. Облачной синхронизации нет.
